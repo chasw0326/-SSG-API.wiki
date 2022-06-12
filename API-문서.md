@@ -14,6 +14,15 @@
 | Product  | [단일 상품조회](#2-1-단일-상품조회)       | GET   | /api/product/{productId}   |
 |          | [일반회원용 상품조회](#2-2-일반회원용-상품조회) |GET | /api/product/normal |
 |          | [기업회원용 상품조회](#2-3-기업회원용-상품조회) |GET | /api/product/enterprise |
+|          | [본인이 등록한 상품조회](#2-4-본인-상품조회) |GET | /api/product |
+|          | [상품 등록](#2-5-상품등록) |   POST | /api/product   |
+|          | [상품 수정](#2-6-상품수정) |   PUT | /api/product/{productId}   |
+|          | [상품 삭제](#2-7-상품삭제) |   DELETE | /api/product/{productId}   |
+| Promotion | [본인이 등록한 프로모션 조회](#3-1-본인의-프로모션-조회) | GET | /api/promotion   |
+|         | [프로모션 등록](#3-2-프로모션-등록) | POST | /api/promotion   |
+|          | [프로모션 적용](#3-3-프로모션-적용) | DELETE | /api/promotion/{promotionId}   |
+|    | [특정상품에 적용된 프로모션 삭제](#3-4-특정상품에-적용된-프로모션-삭제) | POST | /api/promotion/{promotionId}/product/{productId}   |
+|          | [프로모션 자체를 삭제](#3-3-프로모션-자체를-삭제) | DELETE | /api/promotion/{promotionId}   |
 ---
 
 # 0. API 공통 사항
@@ -478,4 +487,323 @@ const accessToken = localStorage.getItem("ACCESS_TOKEN");
 }
 ```
 
+---
+
+## 2-5. 상품 등록
+
+- 상품을 등록합니다.
+
+### URL
+
+- `POST /api/product`
+
+### Request
+| param        | type | required | description                 |
+|--------------|------|----------|-----------------------------|
+| name        | body | true     | 상품명                       |
+| description     | body | true     | 설명                 |
+| fullPrice         | body | true     | 가격   (unsigned int)         |
+| authority         | body | true     | 권한, regexp = "(일반회원|기업회원)"       |
+| start         | body | true     | 시작 시점  (YYYY-MM-DD HH:MM:SS)               |
+| end         | body | true     | 종료 시점   (YYYY-MM-DD HH:MM:SS)              |
+
+### Request 예시
+```json
+{
+    "name" : "상품명",
+    "description" : "상품설명",
+    "fullPrice" : 100000,
+    "authority" : "일반회원",
+    "start" : "2022-06-01 00:00:00",
+    "end" : "2022-12-01 00:00:00"
+}
+```
+
+### Response
+
+- 성공(200)
+```json
+```
+
+- 실패
+   - 종료시점이 시작시점보다 빠를때(400)
+```json
+{
+    "message": "종료시점이 시작시점보다 빠릅니다."
+}
+```
+## 2-6. 상품 수정
+
+- 상품정보를 수정합니다.
+- 가격을 수정할 경우 더 적합한 프로모션이 있는지 체크하고 있으면 변경, 없으면 그대로 
+
+### URL
+
+- `PUT /api/product/{productId}`
+
+### Request
+| param        | type | required | description                 |
+|--------------|------|----------|-----------------------------|
+| name        | body | false    | 상품명                       |
+| description     | body | false     | 설명                 |
+| price         | body | false     | 가격   (unsigned int)         |
+| authority         | body | false     | 권한, regexp = "(일반회원|기업회원)"       |
+| start         | body | false     | 시작 시점  (YYYY-MM-DD HH:MM:SS)               |
+| end         | body | false     | 종료 시점   (YYYY-MM-DD HH:MM:SS)              |
+
+### Request 예시
+```json
+{
+    "name" : "상품명수정",
+    "description" : "상품설명 수정",
+    "fullPrice" : 100000
+}
+```
+```json
+{
+    "start" : "2022-06-01 00:00:00",
+    "end" : "2022-12-01 00:00:00"
+}
+```
+```json
+{
+    "price" : 2000000
+}
+```
+### Response
+
+- 성공(200)
+```json
+```
+
+- 실패
+   - 수정한 종료시점이 시작시점보다 빠를 때(400)
+```json
+{
+    "message": "종료시점이 시작시점보다 빠릅니다."
+}
+```
+- 실패
+   - 다른사람이 수정시도 할 때(403)
+```json
+{
+    "message": "수정 권한이 없습니다."
+}
+```
+---
+## 2-7. 상품 삭제
+
+- 상품을 삭제합니다.
+
+### URL
+
+- `DELETE /api/product/{productId}`
+
+### Request
+- None
+### Response
+
+- 성공(200)
+```json
+```
+
+- 실패
+   - 다른사람이 삭제시도 할 때(403)
+```json
+{
+    "message": "삭제 권한이 없습니다."
+}
+```
+---
+# Promotion
+
+## 3-1. 본인의 프로모션 조회
+
+- 본인이 등록한 프로모션을 조회합니다.
+
+### URL
+
+- `GET /api/promotion`
+
+### Request
+- None
+
+### Response
+| param        |   description                 |
+|--------------|-----------------------------|
+| productIds        |   프로모션이 적용된 상품id들       |
+
+- 성공(200)
+```json
+[
+    {
+        "id": 5,
+        "name": "프로모션5",
+        "description": "여름할인",
+        "policy": "FIXED",
+        "discountRate": 20,
+        "startedAt": "2022-06-01T00:00:00",
+        "endAt": "2022-06-30T00:00:00",
+        "productIds": [
+            5,
+            7,
+            15,
+            11
+        ]
+    },
+    {
+        "id": 6,
+        "name": "프로모션6",
+        "description": "여름할인",
+        "policy": "FIXED",
+        "discountRate": 30,
+        "startedAt": "2022-06-01T00:00:00",
+        "endAt": "2022-06-30T00:00:00",
+        "productIds": [
+            13,
+            5,
+            8,
+            7
+        ]
+    }
+]
+```
+---
+## 3-2. 프로모션 등록
+
+- 프로모션을 등록합니다.
+
+### URL
+
+- `POST /api/promotion`
+
+### Request
+| param        | type | required | description                 |
+|--------------|------|----------|-----------------------------|
+| name        | body | true    | 프로모션명                       |
+| description     | body | true     | 설명                 |
+| policy         | body | true     | FLAT(정액제), FIXED(정률제)          |
+| discountRate         | body | true     | 할인율(int), (if 정률제 0 < discountRate < 100)       |
+| start         | body | true     | 시작 시점  (YYYY-MM-DD HH:MM:SS)               |
+| end         | body | true     | 종료 시점   (YYYY-MM-DD HH:MM:SS)              |
+
+### Request 예시
+```json
+{
+    "name" : "프로모션명",
+    "description" : "여름할인",
+    "policy" : "FLAT",
+    "discountRate" : 30000,
+    "start": "2022-06-01 00:00:00",
+    "end": "2022-06-30 00:00:00"   
+}
+```
+### Response
+- 성공(200)
+```json
+```
+
+- 실패
+   - 정률제 할인율 범위 틀릴 때(400)
+```json
+   "message" : "정률제의 할인율 범위는 1부터 99까지 가능합니다."
+```
+- 실패
+   - 정액제 할인율 범위 틀릴 때(400)
+```json
+   "message" : "정액제의 할인율 범위는 0보다 커야 합니다."
+```
+- 실패
+   - 종료시점이 시작시점보다 빠를 때(400)
+```json
+   "message" : "종료시점이 시작시점보다 빠릅니다."
+```
+---
+## 3-3. 프로모션 적용
+
+- 프로모션을 상품에 적용합니다.
+
+### URL
+
+- `POST /api/promotion`
+
+### Request
+| param        | type | required | description                 |
+|--------------|------|----------|-----------------------------|
+| productIds        | body | true    | 프로모션을 적용할 상품pk들                       |
+
+### Request 예시
+```json
+{
+     "productIds" : [1,2,3]
+}
+```
+### Response
+- 성공(200)
+```json
+```
+
+- 실패
+   - 프로모션 주인이 아닐 때(400)
+```json
+   "message" : "권한이 없습니다."
+```
+- 실패
+   - 현재 시점이 시작 시점보다 앞일 때(400)
+```json
+   "message" : "시작되지 않은 프로모션 입니다."
+```
+- 실패
+   - 현재 시점이 종료 시점보다 뒤일 때(400)
+```json
+   "message" : "종료된 프로모션 입니다."
+```
+- 실패
+   - 존재하지 않는 상품 일 때(400)
+```json
+   "message" : "can not find product by productId: {productId}"
+```
+---
+## 3-4. 특정상품에 적용된 프로모션 삭제
+
+- 특정 상품에 적용된 프로모션을 삭제합니다. (프로모션 자체 삭제X)
+
+### URL
+
+- `DELETE /api/promotion/{promotionId}/product/{productId}`
+
+### Request
+- None
+
+### Response
+- 성공(200)
+
+
+- 실패
+   - 프로모션 주인이 아닐 때(400)
+```json
+   "message" : "권한이 없습니다."
+```
+---
+## 3-5. 프로모션 자체를 삭제
+
+- 프로모션 자체를 삭제합니다.
+- 삭제된 프로모션이 상품에 적용된 가장 할인율이 높은 프로모션이었다면 다음 할인율이 높은 프로모션으로 바꿔줍니다.  
+- Delete Cascading 제약조건을 걸어서 데이터 정합성 보장
+### URL
+
+- `DELETE /api/promotion/{promotionId}`
+
+### Request
+- None
+
+### Response
+- 성공(200)
+
+
+- 실패
+   - 프로모션 주인이 아닐 때(400)
+```json
+   "message" : "권한이 없습니다."
+```
 ---
