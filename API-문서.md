@@ -20,8 +20,8 @@
 |          | [상품 삭제](#2-7-상품삭제) |   DELETE | /api/product/{productId}   |
 | Promotion | [본인이 등록한 프로모션 조회](#3-1-본인의-프로모션-조회) | GET | /api/promotion   |
 |         | [프로모션 등록](#3-2-프로모션-등록) | POST | /api/promotion   |
-|          | [프로모션 적용](#3-3-프로모션-적용) | DELETE | /api/promotion/{promotionId}   |
-|    | [특정상품에 적용된 프로모션 삭제](#3-4-특정상품에-적용된-프로모션-삭제) | POST | /api/promotion/{promotionId}/product/{productId}   |
+|          | [프로모션 적용](#3-3-프로모션-적용) | POST | /api/promotion/{promotionId}   |
+|    | [특정상품에 적용된 프로모션 삭제](#3-4-특정상품에-적용된-프로모션-삭제) | DELETE | /api/promotion/{promotionId}/product/{productId}   |
 |          | [프로모션 자체를 삭제](#3-3-프로모션-자체를-삭제) | DELETE | /api/promotion/{promotionId}   |
 ---
 
