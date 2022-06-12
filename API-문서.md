@@ -11,7 +11,9 @@
 |          | [회원 탈퇴](#1-4-회원-탈퇴) | GET    | /api/user/withdrawal              |
 |          | [정보 수정](#1-5-정보-수정)            | PUT    | /api/user       |
 |          | [비밀번호 변경](#1-6-비밀번호-변경)        | PUT   | /api/user/password           |
-| Product  | [단일 상품조회](#2-1-단일-상품조회)       | GET|   | /api/product/{productId}   |
+| Product  | [단일 상품조회](#2-1-단일-상품조회)       | GET   | /api/product/{productId}   |
+|          | [일반회원용 상품조회](#2-2-일반회원용-상품조회) |GET | /api/product/normal |
+|          | [기업회원용 상품조회](#2-3-기업회원용-상품조회) |GET | /api/product/enterprise |
 ---
 
 # 0. API 공통 사항
@@ -302,4 +304,178 @@ const accessToken = localStorage.getItem("ACCESS_TOKEN");
     "message": "권한이 없습니다."
 }
 ```
+---
+## 2-2. 일반회원용 상품조회
+
+- 일반회원용 상품들을 조회합니다.
+
+### URL
+
+- `GET /api/product/normal`
+
+### Request
+- None
+
+### Response
+
+- 성공(200)
+```json
+[
+    {
+        "id": 17,
+        "name": "맥북프로",
+        "description": "M1Pro 16Inch",
+        "fullPrice": 4000000,
+        "discountedPrice": 2400000,
+        "createdAt": "2022-06-12T18:54:55.00431",
+        "startAt": "2022-01-01T00:00:00",
+        "endAt": "2022-12-31T23:59:59",
+        "promotionId": 11,
+        "promotionName": "프로모션11",
+        "policy": "FIXED",
+        "userId": 5,
+        "username": "김구현",
+        "userType": "일반회원"
+    },
+    {
+        "id": 8,
+        "name": "프라다",
+        "description": "반지4",
+        "fullPrice": 4000000,
+        "discountedPrice": 2800000,
+        "createdAt": "2022-06-12T18:54:54.945555",
+        "startAt": "2022-01-01T00:00:00",
+        "endAt": "2022-12-31T23:59:59",
+        "promotionId": 6,
+        "promotionName": "프로모션6",
+        "policy": "FIXED",
+        "userId": 1,
+        "username": "차선욱",
+        "userType": "일반회원"
+    },
+    {
+        "id": 7,
+        "name": "생로랑",
+        "description": "반지3",
+        "fullPrice": 2500000,
+        "discountedPrice": 1750000,
+        "createdAt": "2022-06-12T18:54:54.938574",
+        "startAt": "2022-06-10T00:00:00",
+        "endAt": "2022-06-30T23:59:59",
+        "promotionId": 6,
+        "promotionName": "프로모션6",
+        "policy": "FIXED",
+        "userId": 1,
+        "username": "차선욱",
+        "userType": "일반회원"
+    },
+    {
+        "id": 6,
+        "name": "불가리",
+        "description": "반지2",
+        "fullPrice": 1400000,
+        "discountedPrice": 800000,
+        "createdAt": "2022-06-12T18:54:54.932596",
+        "startAt": "2022-06-01T00:00:00",
+        "endAt": "2022-06-30T23:59:59",
+        "promotionId": 7,
+        "promotionName": "프로모션7",
+        "policy": "FLAT",
+        "userId": 1,
+        "username": "차선욱",
+        "userType": "일반회원"
+    }
+]
+```
+
+- 실패
+   - 탈퇴한 회원이 조회할 때(403)
+```json
+{
+    "message": "권한이 없습니다."
+}
+```
+---
+## 2-3. 기업회원용 상품조회
+
+- 기업회원용 상품들을 조회합니다.
+
+### URL
+
+- `GET /api/product/enterprise`
+
+### Request
+- None
+
+### Response
+
+- 성공(200)
+```json
+[
+    {
+        "id": 19,
+        "name": "까르띠에",
+        "description": "시계5",
+        "fullPrice": 150000000,
+        "discountedPrice": 150000000,
+        "createdAt": "2022-06-12T19:12:26.331247",
+        "startAt": "2022-06-10T00:00:00",
+        "endAt": "2022-06-30T23:59:59",
+        "promotionId": null,
+        "promotionName": null,
+        "policy": null,
+        "userId": 3,
+        "username": "최상면",
+        "userType": "기업회원"
+    },
+    {
+        "id": 18,
+        "name": "IWC",
+        "description": "시계4",
+        "fullPrice": 310000000,
+        "discountedPrice": 310000000,
+        "createdAt": "2022-06-12T19:12:26.325263",
+        "startAt": "2022-06-10T00:00:00",
+        "endAt": "2022-06-30T23:59:59",
+        "promotionId": null,
+        "promotionName": null,
+        "policy": null,
+        "userId": 3,
+        "username": "최상면",
+        "userType": "기업회원"
+    },
+    {
+        "id": 11,
+        "name": "바쉐린콘스탄틴",
+        "description": "시계3",
+        "fullPrice": 30000000,
+        "discountedPrice": 21000000,
+        "createdAt": "2022-06-12T19:12:26.277888",
+        "startAt": "2022-06-10T00:00:00",
+        "endAt": "2022-06-30T23:59:59",
+        "promotionId": 3,
+        "promotionName": "프로모션3",
+        "policy": "FIXED",
+        "userId": 3,
+        "username": "최상면",
+        "userType": "기업회원"
+    }
+]
+```
+
+- 실패
+   - 탈퇴한 회원이 조회할 때(403)
+```json
+{
+    "message": "권한이 없습니다."
+}
+```
+- 실패
+   - 일반회원이 조회할 때(403)
+```json
+{
+    "message": "권한이 없습니다."
+}
+```
+
 ---
