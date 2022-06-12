@@ -14,7 +14,7 @@
 | Product  | [단일 상품조회](#2-1-단일-상품조회)       | GET   | /api/product/{productId}   |
 |          | [일반회원용 상품조회](#2-2-일반회원용-상품조회) |GET | /api/product/normal |
 |          | [기업회원용 상품조회](#2-3-기업회원용-상품조회) |GET | /api/product/enterprise |
-|          | [본인이 등록한 상품조회](#2-4-내가 등록한 상품 조회) |GET | /api/product |
+|          | [본인이 등록한 상품조회](#2-4-내가-등록한-상품-조회) |GET | /api/product |
 |          | [상품 등록](#2-5-상품등록) |   POST | /api/product   |
 |          | [상품 수정](#2-6-상품수정) |   PUT | /api/product/{productId}   |
 |          | [상품 삭제](#2-7-상품삭제) |   DELETE | /api/product/{productId}   |
@@ -36,7 +36,9 @@
 - `/api/?page=2&size=2`
 
 #### 페이징 처리가 되어 있는 API
-
+[일반회원용 상품조회](#2-2-일반회원용-상품조회)
+[기업회원용 상품조회](#2-3-기업회원용-상품조회)
+[본인이 등록한 상품조회](#2-4-내가-등록한-상품-조회)
 
 # 1. User 
 
