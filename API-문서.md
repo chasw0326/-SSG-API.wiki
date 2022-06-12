@@ -15,7 +15,7 @@
 |          | [일반회원용 상품조회](#2-2-일반회원용-상품조회) |GET | /api/product/normal |
 |          | [기업회원용 상품조회](#2-3-기업회원용-상품조회) |GET | /api/product/enterprise |
 |          | [본인이 등록한 상품조회](#2-4-내가-등록한-상품-조회) |GET | /api/product |
-|          | [상품 등록](#2-5-상품등록) |   POST | /api/product   |
+|          | [상품 등록](#2-5-상품-등록) |   POST | /api/product   |
 |          | [상품 수정](#2-6-상품수정) |   PUT | /api/product/{productId}   |
 |          | [상품 삭제](#2-7-상품삭제) |   DELETE | /api/product/{productId}   |
 | Promotion | [본인이 등록한 프로모션 조회](#3-1-본인의-프로모션-조회) | GET | /api/promotion   |
