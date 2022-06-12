@@ -22,7 +22,7 @@
 |         | [프로모션 등록](#3-2-프로모션-등록) | POST | /api/promotion   |
 |          | [프로모션 적용](#3-3-프로모션-적용) | POST | /api/promotion/{promotionId}   |
 |    | [상품에 적용된 프로모션 삭제](#3-4-특정상품에-적용된-프로모션-삭제) | DELETE | /api/promotion/{promotionId}/product/{productId}   |
-|          | [프로모션 자체를 삭제](#3-3-프로모션-자체를-삭제) | DELETE | /api/promotion/{promotionId}   |
+|          | [프로모션 자체를 삭제](#3-5-프로모션-자체를-삭제) | DELETE | /api/promotion/{promotionId}   |
 ---
 
 # 0. API 공통 사항
