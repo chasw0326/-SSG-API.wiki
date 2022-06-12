@@ -767,7 +767,7 @@ const accessToken = localStorage.getItem("ACCESS_TOKEN");
 ## 3-4. 특정상품에 적용된 프로모션 삭제
 
 - 특정 상품에 적용된 프로모션을 삭제합니다. (프로모션 자체 삭제X)
-
+- 삭제한 뒤, 상품에 다음으로 할인율이 높은 프로모션을 적용합니다.
 ### URL
 
 - `DELETE /api/promotion/{promotionId}/product/{productId}`
