@@ -14,7 +14,7 @@
 | Product  | [단일 상품조회](#2-1-단일-상품조회)       | GET   | /api/product/{productId}   |
 |          | [일반회원용 상품조회](#2-2-일반회원용-상품조회) |GET | /api/product/normal |
 |          | [기업회원용 상품조회](#2-3-기업회원용-상품조회) |GET | /api/product/enterprise |
-|          | [본인이 등록한 상품조회](#2-4-본인-상품조회) |GET | /api/product |
+|          | [본인이 등록한 상품조회](#2-4-내가 등록한 상품 조회) |GET | /api/product |
 |          | [상품 등록](#2-5-상품등록) |   POST | /api/product   |
 |          | [상품 수정](#2-6-상품수정) |   PUT | /api/product/{productId}   |
 |          | [상품 삭제](#2-7-상품삭제) |   DELETE | /api/product/{productId}   |
@@ -488,7 +488,91 @@ const accessToken = localStorage.getItem("ACCESS_TOKEN");
 ```
 
 ---
+## 2-4. 내가 등록한 상품 조회
+- 본인이 등록한 상품들을 조회합니다.
 
+### URL
+
+- `GET /api/product`
+
+### Request
+- None
+
+### Response
+
+- 성공(200)
+```json
+[
+    {
+        "productId": 9,
+        "name": "파텍필립",
+        "description": "시계1",
+        "fullPrice": 200000000,
+        "discountedPrice": 100000000,
+        "startedAt": "2022-12-01T00:00:00",
+        "endAt": "2022-12-25T23:59:59",
+        "promotionId": 1,
+        "promotionName": "프로모션1"
+    },
+    {
+        "productId": 10,
+        "name": "오메가",
+        "description": "시계2",
+        "fullPrice": 120000000,
+        "discountedPrice": 119400000,
+        "startedAt": "2022-06-01T00:00:00",
+        "endAt": "2022-06-30T23:59:59",
+        "promotionId": 7,
+        "promotionName": "프로모션7"
+    },
+    {
+        "productId": 11,
+        "name": "바쉐린콘스탄틴",
+        "description": "시계3",
+        "fullPrice": 30000000,
+        "discountedPrice": 21000000,
+        "startedAt": "2022-06-10T00:00:00",
+        "endAt": "2022-06-30T23:59:59",
+        "promotionId": 3,
+        "promotionName": "프로모션3"
+    },
+    {
+        "productId": 12,
+        "name": "롤렉스",
+        "description": "시계4",
+        "fullPrice": 40000000,
+        "discountedPrice": 39960000,
+        "startedAt": "2022-01-01T00:00:00",
+        "endAt": "2022-12-31T23:59:59",
+        "promotionId": 4,
+        "promotionName": "프로모션4"
+    },
+    {
+        "productId": 18,
+        "name": "IWC",
+        "description": "시계4",
+        "fullPrice": 310000000,
+        "discountedPrice": 310000000,
+        "startedAt": "2022-06-10T00:00:00",
+        "endAt": "2022-06-30T23:59:59",
+        "promotionId": null,
+        "promotionName": null
+    },
+    {
+        "productId": 19,
+        "name": "까르띠에",
+        "description": "시계5",
+        "fullPrice": 150000000,
+        "discountedPrice": 150000000,
+        "startedAt": "2022-06-10T00:00:00",
+        "endAt": "2022-06-30T23:59:59",
+        "promotionId": null,
+        "promotionName": null
+    }
+]
+```
+
+---
 ## 2-5. 상품 등록
 
 - 상품을 등록합니다.
