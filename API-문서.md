@@ -16,8 +16,8 @@
 |          | [기업회원용 상품조회](#2-3-기업회원용-상품조회) |GET | /api/product/enterprise |
 |          | [본인이 등록한 상품조회](#2-4-내가-등록한-상품-조회) |GET | /api/product |
 |          | [상품 등록](#2-5-상품-등록) |   POST | /api/product   |
-|          | [상품 수정](#2-6-상품수정) |   PUT | /api/product/{productId}   |
-|          | [상품 삭제](#2-7-상품삭제) |   DELETE | /api/product/{productId}   |
+|          | [상품 수정](#2-6-상품-수정) |   PUT | /api/product/{productId}   |
+|          | [상품 삭제](#2-7-상품-삭제) |   DELETE | /api/product/{productId}   |
 | Promotion | [본인이 등록한 프로모션 조회](#3-1-본인의-프로모션-조회) | GET | /api/promotion   |
 |         | [프로모션 등록](#3-2-프로모션-등록) | POST | /api/promotion   |
 |          | [프로모션 적용](#3-3-프로모션-적용) | POST | /api/promotion/{promotionId}   |
@@ -585,11 +585,11 @@ const accessToken = localStorage.getItem("ACCESS_TOKEN");
 
 ### Request
 | param        | type | required | description                 |
-|--------------|------|----------|-----------------------------|
+|--------------|------|----------|-------------------------------------------------|
 | name        | body | true     | 상품명                       |
 | description     | body | true     | 설명                 |
 | fullPrice         | body | true     | 가격   (unsigned int)         |
-| authority         | body | true     | 권한, regexp = "(일반회원|기업회원)"       |
+| authority         | body | true     | 권한, (일반회원 or 기업회원)       |
 | start         | body | true     | 시작 시점  (YYYY-MM-DD HH:MM:SS)               |
 | end         | body | true     | 종료 시점   (YYYY-MM-DD HH:MM:SS)              |
 
@@ -633,7 +633,7 @@ const accessToken = localStorage.getItem("ACCESS_TOKEN");
 | name        | body | false    | 상품명                       |
 | description     | body | false     | 설명                 |
 | price         | body | false     | 가격   (unsigned int)         |
-| authority         | body | false     | 권한, regexp = "(일반회원|기업회원)"       |
+| authority         | body | false     | 권한, (일반회원 or 기업회원)       |
 | start         | body | false     | 시작 시점  (YYYY-MM-DD HH:MM:SS)               |
 | end         | body | false     | 종료 시점   (YYYY-MM-DD HH:MM:SS)              |
 
