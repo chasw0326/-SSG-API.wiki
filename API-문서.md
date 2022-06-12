@@ -1,3 +1,10 @@
+- 테스트용 아이디
+```json
+   "email" "choi@ssg.com",
+   "password" : "ssgSSG123!@#"
+```
+테스트용 더미데이터 commandLineRunner로 생성해놓아서, 로그인 이후 받은 토큰을 Authorization에 bearer token으로 담아서 테스트 가능합니다.
+
 ## Index
 
 0. [API 공통 사항](#0-api-공통-사항)
