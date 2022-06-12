@@ -33,7 +33,7 @@
 
 #### Request 예시
 
-- `/api/?page=2&size=2`
+- `/api/product?page=2&size=2`
 
 #### 페이징 처리가 되어 있는 API
 [일반회원용 상품조회](#2-2-일반회원용-상품조회)
