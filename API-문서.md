@@ -16,7 +16,7 @@
 | User     | [회원가입](#1-1-회원가입)                      | POST   | /api/user           |
 |          | [로그인](#1-2-로그인)                        | POST   | /auth/signin            |
 |          | [사용자의 정보 조회](#1-3-내-정보-조회)     | GET    | /api/user               |
-|          | [회원 탈퇴](#1-4-회원-탈퇴) | GET    | /api/user/withdrawal              |
+|          | [회원 탈퇴](#1-4-회원-탈퇴) |PUT    | /api/user/withdrawal              |
 |          | [정보 수정](#1-5-정보-수정)            | PUT    | /api/user       |
 |          | [비밀번호 변경](#1-6-비밀번호-변경)        | PUT   | /api/user/password           |
 | Product  | [단일 상품조회](#2-1-단일-상품조회)       | GET   | /api/product/{productId}   |
@@ -180,7 +180,7 @@ const accessToken = localStorage.getItem("ACCESS_TOKEN");
 
 ### URL
 
-- `GET /api/user/withdrawal`
+- `PUT /api/user/withdrawal`
 
 ### Request
 
