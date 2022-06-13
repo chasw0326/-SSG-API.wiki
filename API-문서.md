@@ -816,7 +816,8 @@ const accessToken = localStorage.getItem("ACCESS_TOKEN");
 ## 3-3. 프로모션 적용
 
 - 프로모션을 상품에 적용합니다.
-
+- (상품, 프로모션)을 UK로 설정했지만 이미 있는 경우 다음 상품으로 넘어가기 때문에 제약조건 위배되는 상황x
+- 현재 시작중이거나 끝나지 않은 프로모션만 적용가능
 ### URL
 
 - `POST /api/promotion`
