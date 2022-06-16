@@ -65,7 +65,7 @@
 | email        | body | true     | 이메일                       |
 | password     | body | true     | 비밀번호(영소문자, 대문자, 특수문자, 숫자 포함 8~20글자) |
 | name         | body | true     | 이름                 |
-| userType     | body | true     | 유저타입 regexp = "(일반회원|기업회원)"|
+| userType     | body | true     | 유저타입 (일반회원,기업회원)|
 
 #### Request 예시
 
